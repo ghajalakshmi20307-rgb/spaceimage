@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Groundtrack — Satellite Image Viewer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <div id="map"></div>
+
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>Groundtrack</div>
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="search-input" type="text" placeholder="Search a city, address, or landmark…" autocomplete="off">
+      <button id="search-btn">Locate</button>
+      <div class="search-status" id="search-status"></div>
+    </div>
+    <button class="icon-btn" id="locate-me-btn" title="Use my location">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="fullscreen-btn" title="Full-screen view">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="controls">
+    <div class="panel" id="layer-panel">
+      <div class="panel-label">Map type</div>
+      <button class="layer-btn active" data-layer="satellite"><span class="swatch" style="background:linear-gradient(135deg,#3a4a2e,#1c2a1a);"></span>Satellite</button>
+      <button class="layer-btn" data-layer="streets"><span class="swatch" style="background:linear-gradient(135deg,#e8e4d8,#c9c2ab);"></span>Streets</button>
+      <button class="layer-btn" data-layer="topo"><span class="swatch" style="background:linear-gradient(135deg,#c8b98a,#8a9e6e);"></span>Terrain</button>
+      <button class="layer-btn" data-layer="dark"><span class="swatch" style="background:linear-gradient(135deg,#20272f,#0c1015);"></span>Dark</button>
+    </div>
+    <div class="zoom-stack">
+      <button class="icon-btn" id="zoom-in-btn" title="Zoom in">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="zoom-out-btn" title="Zoom out">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="readout">
+    <div class="item"><span>Latitude</span><span id="lat-val">—</span></div>
+    <div class="item"><span>Longitude</span><span id="lng-val">—</span></div>
+    <div class="item"><span>Zoom</span><span id="zoom-val">—</span></div>
+    <div class="item"><span>Layer</span><span id="layer-val">Satellite</span></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
